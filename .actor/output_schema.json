@@ -1,0 +1,18 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "App Store intelligence output",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "App and review records",
+      "description": "Normalized records with recordType app or review.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "Extraction counts, review rating and version analytics, recoverable errors, and billing-limit status.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Stable row identifier, scoped by storefront and by search term for rankings."
+      },
+      "recordType": {
+        "type": "string",
+        "description": "Use app for metadata/ rankings or review for customer reviews.",
+        "enum": [
+          "app",
+          "review"
+        ]
+      },
+      "country": {
+        "type": "string",
+        "description": "Lowercase two-letter App Store storefront country code."
+      },
+      "scrapedAt": {
+        "type": "string",
+        "description": "UTC timestamp for the Apple response."
+      },
+      "trackId": {
+        "type": "integer",
+        "description": "Apple track ID on an app row."
+      },
+      "bundleId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "App bundle identifier."
+      },
+      "name": {
+        "type": "string",
+        "description": "Localized App Store app name."
+      },
+      "sellerName": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Seller or developer name."
+      },
+      "artistId": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Apple developer identifier."
+      },
+      "primaryGenre": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Primary App Store genre."
+      },
+      "genres": {
+        "type": "array",
+        "description": "App Store genre names.",
+        "items": {
+          "type": "string"
+        }
+      },
+      "price": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "App price in the storefront currency."
+      },
+      "formattedPrice": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Price as displayed by the storefront."
+      },
+      "currency": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Storefront currency code."
+      },
+      "averageUserRating": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "App rating reported by Apple for the storefront."
+      },
+      "userRatingCount": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "App rating count reported by Apple."
+      },
+      "version": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Current release on app rows and reviewed version on review rows."
+      },
+      "releaseDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Original app release date."
+      },
+      "currentVersionReleaseDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Date of the current release."
+      },
+      "releaseNotes": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Current version release notes."
+      },
+      "minimumOsVersion": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Minimum supported OS version."
+      },
+      "fileSizeBytes": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "App download size in bytes."
+      },
+      "contentAdvisoryRating": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Storefront age rating."
+      },
+      "trackViewUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Storefront app listing URL."
+      },
+      "iconUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Highest-resolution icon URL supplied by Apple."
+      },
+      "screenshotUrls": {
+        "type": "array",
+        "description": "Screenshot URLs across devices supplied by Apple.",
+        "items": {
+          "type": "string"
+        }
+      },
+      "description": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Localized app listing description."
+      },
+      "searchTerm": {
+        "type": "string",
+        "description": "Search query that produced the app. Present in search mode."
+      },
+      "searchRank": {
+        "type": "integer",
+        "description": "One-based position in Apple’s search response for this query and country."
+      },
+      "appId": {
+        "type": "integer",
+        "description": "Parent app track ID on a review row."
+      },
+      "appName": {
+        "type": "string",
+        "description": "Parent app display name on a review row."
+      },
+      "reviewId": {
+        "type": "string",
+        "description": "Apple customer review identifier."
+      },
+      "author": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Public review author name."
+      },
+      "title": {
+        "type": "string",
+        "description": "Customer review headline."
+      },
+      "content": {
+        "type": "string",
+        "description": "Customer review body."
+      },
+      "rating": {
+        "type": "integer",
+        "description": "Customer review rating from one to five.",
+        "minimum": 1,
+        "maximum": 5
+      },
+      "voteSum": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Helpfulness vote sum reported by Apple."
+      },
+      "voteCount": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Helpfulness vote count reported by Apple."
+      },
+      "updatedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Apple RSS timestamp for the review."
+      }
+    },
+    "required": [
+      "id",
+      "recordType",
+      "country",
+      "scrapedAt"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Apps and reviews",
+      "transformation": {
+        "fields": [
+          "recordType",
+          "country",
+          "name",
+          "appName",
+          "searchTerm",
+          "searchRank",
+          "averageUserRating",
+          "rating",
+          "title",
+          "version"
+        ]
+      },
+      "display": {
+        "component": "table"
+      }
+    }
+  }
+}

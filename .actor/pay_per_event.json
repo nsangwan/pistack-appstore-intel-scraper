@@ -1,0 +1,13 @@
+{
+  "actor-start": {
+    "eventTitle": "Actor start",
+    "eventDescription": "Charged once at the beginning of each run.",
+    "eventPriceUsd": 0.001
+  },
+  "item-extracted": {
+    "eventTitle": "Item extracted",
+    "eventDescription": "One normalized app or customer review saved to the dataset.",
+    "eventPriceUsd": 0.0008,
+    "isPrimaryEvent": true
+  }
+}

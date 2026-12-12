@@ -1,0 +1,26 @@
+{
+  "name": "pistack-appstore-intel-scraper",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Apple App Store metadata, search rankings, and customer reviews on Apify",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0 <23"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/main.js",
+    "dev": "tsx src/main.ts",
+    "test": "vitest run",
+    "smoke": "tsx tests/smoke.ts"
+  },
+  "dependencies": {
+    "apify": "^3.8.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

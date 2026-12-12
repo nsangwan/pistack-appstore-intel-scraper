@@ -1,0 +1,128 @@
+{
+  "title": "PiStack Apple App Store Intelligence",
+  "description": "Search Apple storefronts by keyword or enter app IDs, App Store URLs, or bundle IDs for direct app and review extraction.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Extraction mode",
+      "type": "string",
+      "description": "Choose search rankings, direct app metadata, or customer reviews.",
+      "editor": "select",
+      "enum": [
+        "search",
+        "apps",
+        "reviews"
+      ],
+      "enumTitles": [
+        "Search for apps",
+        "App metadata",
+        "Customer reviews"
+      ],
+      "default": "search"
+    },
+    "searchTerms": {
+      "title": "Search terms",
+      "type": "array",
+      "description": "Required in search mode. Each term ranks apps independently in every selected country.",
+      "editor": "stringList",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "prefill": [
+        "photo editor"
+      ]
+    },
+    "appIdsOrUrls": {
+      "title": "App IDs, URLs, or bundle IDs",
+      "type": "array",
+      "description": "Required in apps and reviews modes. Examples: 544007664, https://apps.apple.com/us/app/youtube/id544007664, or com.google.ios.youtube.",
+      "editor": "stringList",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "countries": {
+      "title": "Storefront countries",
+      "type": "array",
+      "description": "Two-letter country codes. These determine the storefront even when an app URL contains another country.",
+      "editor": "stringList",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-zA-Z]{2}$"
+      },
+      "default": [
+        "us"
+      ],
+      "minItems": 1
+    },
+    "searchLimit": {
+      "title": "Apps per search",
+      "type": "integer",
+      "description": "Maximum apps per search term and storefront.",
+      "minimum": 1,
+      "maximum": 200,
+      "default": 20
+    },
+    "includeReviews": {
+      "title": "Include reviews in search",
+      "type": "boolean",
+      "description": "Fetch reviews for each app found in search mode.",
+      "default": false
+    },
+    "maxReviewsPerApp": {
+      "title": "Maximum reviews per app and country",
+      "type": "integer",
+      "description": "Cap on reviews that pass the filters. Apple exposes up to 10 pages per app and country.",
+      "minimum": 1,
+      "maximum": 500,
+      "default": 50
+    },
+    "reviewSort": {
+      "title": "Review order",
+      "type": "string",
+      "description": "Select the order in which Apple returns reviews.",
+      "editor": "select",
+      "enum": [
+        "mostRecent",
+        "mostHelpful"
+      ],
+      "enumTitles": [
+        "Most recent",
+        "Most helpful"
+      ],
+      "default": "mostRecent"
+    },
+    "minRating": {
+      "title": "Minimum stars",
+      "type": "integer",
+      "description": "Keep reviews with at least this many stars.",
+      "minimum": 1,
+      "maximum": 5,
+      "default": 1
+    },
+    "maxRating": {
+      "title": "Maximum stars",
+      "type": "integer",
+      "description": "Keep reviews with at most this many stars.",
+      "minimum": 1,
+      "maximum": 5,
+      "default": 5
+    },
+    "onlyLowRatings": {
+      "title": "Only 1–2 star reviews",
+      "type": "boolean",
+      "description": "Intersect the rating range with 1–2 stars to find customer pain points.",
+      "default": false
+    },
+    "keywordFilter": {
+      "title": "Review keyword or phrase",
+      "type": "string",
+      "description": "Match a case-insensitive substring in the review title or body.",
+      "editor": "textfield",
+      "default": ""
+    }
+  }
+}
