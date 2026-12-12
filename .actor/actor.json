@@ -4,6 +4,12 @@
   "title": "Apple App Store Metadata & Reviews Scraper",
   "description": "Track App Store search rankings, fetch iOS app metadata, and mine customer reviews by country, rating, keyword, and app version.",
   "version": "1.0",
+  "buildTag": "latest",
+  "defaultMemoryMbytes": 256,
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 512,
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
   "input": "./input_schema.json",
   "output": "./output_schema.json",
   "storages": {
